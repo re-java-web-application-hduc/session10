@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quản lý yêu cầu')}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="container">
+        <h2 class="mb-4">Danh sách yêu cầu mượn thiết bị</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Sinh viên</th>
+                        <th>Thiết bị</th>
+                        <th>SL</th>
+                        <th>Ngày nhận</th>
+                        <th>Ngày trả</th>
+                        <th>Lý do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="req : ${requests}">
+                        <td th:text="${req.id}"></td>
+                        <td>
+                            <strong th:text="${req.fullName}"></strong><br>
+                            <small class="text-muted" th:text="${req.studentId}"></small>
+                        </td>
+                        <td th:text="${req.itemName}"></td>
+                        <td th:text="${req.quantity}"></td>
+                        <td th:text="${req.startDate}"></td>
+                        <td th:text="${req.endDate}"></td>
+                        <td th:text="${req.reason}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(requests)}">
+                        <td colspan="7" class="text-center">Chưa có yêu cầu nào.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
